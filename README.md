@@ -13,3 +13,10 @@ that deploys from the root branch instead serves the raw JSX. Check the
 deployed root and its referenced JavaScript after any authorized release.
 
 This repo is public.
+
+The production build puts an enforcing Content Security Policy before the
+entry script. Scripts are local. The existing Google Fonts stylesheet, font
+files and public GitHub API requests have separate permissions. Check the
+built output with `npm run preview`. The development server needs its own
+Vite client and does not represent the deployed policy. A meta policy cannot
+set frame-ancestors, which requires an HTTP response header.
